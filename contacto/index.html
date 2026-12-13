@@ -272,7 +272,10 @@ body { margin: 0; background: #131618; }
 .page .program-group > summary .h { font: 400 1.5rem/1.3 Spectral, Georgia, serif !important; }
 .page .program-group summary { display: flex; align-items: center; justify-content: space-between; }
 .page .contact-areas { display: grid; gap: 18px; }
-.page .contact-area { border: 1px solid var(--line); padding: 0 20px; background: var(--panel); }
+.page .contact-area form { display: flex; flex-direction: column; gap: 12px; }
+.page .contact-area button:disabled { opacity: .65; cursor: not-allowed; }
+.page .contact-area .via span { min-width: 0; overflow-wrap: anywhere; }
+.page .contact-area { min-width: 0; border: 1px solid var(--line); padding: 0 20px; background: var(--panel); }
 .page .contact-area > summary { min-height: 80px; border: 0; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 1.125rem; gap: 16px; }
 .page .contact-area > summary::after { content: '+'; font: 1.5rem Arial, sans-serif; }
 .page .contact-area[open] > summary::after { content: '−'; }
@@ -496,61 +499,103 @@ body { margin: 0; background: #131618; }
 <div class="lbl">Inmobiliaria y Tasaciones</div>
 </div>
 <div class="h" style="font-size: var(--h3); margin-bottom: 2px;">Tasación o comercialización</div>
-<label class="campo"><span>Nombre</span><input autocomplete="name" id="br-nombre" placeholder="Nombre y apellido" type="text"/></label>
-<label class="campo"><span>Email</span><input autocomplete="email" id="br-email" placeholder="tu@correo.com" type="email"/></label>
-<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="br-tel" placeholder="Con característica" type="tel"/></label>
-<label class="campo"><span>Tipo de propiedad</span><input autocomplete="off" id="br-tipo-de-propiedad" placeholder="Casa, departamento, lote, campo…" type="text"/></label><label class="campo"><span>Ubicación</span><input autocomplete="off" id="br-ubicacion" placeholder="Ciudad y barrio" type="text"/></label><label class="campo"><span>Objetivo</span><select id="br-objetivo"><option value="">Elegir…</option><option>Vender</option><option>Alquilar</option><option>Tasar</option><option>Comprar o invertir</option></select></label>
-<label class="campo"><span>Mensaje</span><textarea id="br-msj" placeholder="Contame brevemente de qué se trata"></textarea></label>
-<a class="b primary" href="mailto:consultas.olivari@gmail.com" data-enviar="br" style="text-align: center; margin-top: 4px;">Preparar correo</a>
+<form action="https://api.web3forms.com/submit" method="post" data-key="WEB3FORMS_KEY_INMOBILIARIA">
+<input type="hidden" name="subject" value="Consulta web – Inmobiliaria"/>
+<input type="hidden" name="from_name" value="Víctor Olivari · Contacto web"/>
+<input type="hidden" name="access_key"/>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
+<label class="campo"><span>Nombre</span><input autocomplete="name" id="br-nombre" name="nombre" required placeholder="Nombre y apellido" type="text"/></label>
+<label class="campo"><span>Email</span><input autocomplete="email" id="br-email" name="email" required placeholder="tu@correo.com" type="email"/></label>
+<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="br-tel" name="telefono" required placeholder="Con característica" type="tel"/></label>
+<label class="campo"><span>Tipo de propiedad</span><input autocomplete="off" id="br-tipo-de-propiedad" name="tipo_de_propiedad" placeholder="Casa, departamento, lote, campo…" type="text"/></label>
+<label class="campo"><span>Ubicación</span><input autocomplete="off" id="br-ubicacion" name="ubicacion" placeholder="Ciudad y barrio" type="text"/></label>
+<label class="campo"><span>Objetivo</span><select id="br-objetivo" name="objetivo"><option value="">Elegir…</option><option>Vender</option><option>Alquilar</option><option>Tasar</option><option>Comprar o invertir</option></select></label>
+<label class="campo"><span>Consulta</span><textarea id="br-msj" name="consulta" required placeholder="Contame brevemente de qué se trata"></textarea></label>
+<div class="h-captcha" data-captcha="true" data-size="compact"></div>
+<button class="b primary" type="submit" disabled>Enviar consulta</button>
+<p class="body" role="status" aria-live="polite"></p>
+</form>
+<p class="body" style="font-size: .875rem;">También podés escribirnos por correo.</p>
 <div class="via" style="color: var(--rojo);"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 7l10 7 10-7"></path></svg><span style="color: #C0BAB3;"><a href="mailto:consultas.olivari@gmail.com">consultas.olivari@gmail.com</a></span></div>
-<p class="body" style="font-size: .875rem;">Se abrirá tu aplicación de correo para revisar y enviar el mensaje. También podés escribir al correo del área.</p></div></details>
+</div></details>
 <details class="contact-area"><summary>Servicios jurídicos</summary><div class="card" style="border-top: 3px solid var(--gris); gap: 12px;">
 <div style="display: flex; align-items: center; gap: 10px;">
 <span style="color: var(--gris); display: flex;"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M12 3v18M7 21h10M3 8l4-3 4 3M3 8l-1 4a3 3 0 006 0L7 8M14 8l4-3 4 3M14 8l-1 4a3 3 0 006 0l-1-4"></path></svg></span>
 <div class="lbl">Servicios jurídicos</div>
 </div>
 <div class="h" style="font-size: var(--h3); margin-bottom: 2px;">Consulta jurídica</div>
-<label class="campo"><span>Nombre</span><input autocomplete="name" id="der-nombre" placeholder="Nombre y apellido" type="text"/></label>
-<label class="campo"><span>Email</span><input autocomplete="email" id="der-email" placeholder="tu@correo.com" type="email"/></label>
-<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="der-tel" placeholder="Con característica" type="tel"/></label>
-<label class="campo"><span>Tema general</span><select id="der-tema-general"><option value="">Elegir…</option><option>Locaciones</option><option>Propiedad horizontal</option><option>Sucesiones</option><option>Desalojo</option><option>Prescripción</option><option>Medianería</option><option>Cobranzas</option><option>Otro</option></select></label><label class="campo"><span>Localidad</span><input autocomplete="off" id="der-localidad" placeholder="Ciudad y provincia" type="text"/></label><label class="campo"><span>Urgencia</span><select id="der-urgencia"><option value="">Elegir…</option><option>Puedo esperar</option><option>Dentro del mes</option><option>Tengo un plazo corriendo</option></select></label>
-<label class="campo"><span>Mensaje</span><textarea id="der-msj" placeholder="Contame brevemente de qué se trata"></textarea></label>
-<a class="b primary" href="mailto:olivari.derecho@gmail.com" data-enviar="der" style="text-align: center; margin-top: 4px;">Preparar correo</a>
+<form action="https://api.web3forms.com/submit" method="post" data-key="WEB3FORMS_KEY_DERECHO">
+<input type="hidden" name="subject" value="Consulta web – Derecho"/>
+<input type="hidden" name="from_name" value="Víctor Olivari · Contacto web"/>
+<input type="hidden" name="access_key"/>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
+<label class="campo"><span>Nombre</span><input autocomplete="name" id="der-nombre" name="nombre" required placeholder="Nombre y apellido" type="text"/></label>
+<label class="campo"><span>Email</span><input autocomplete="email" id="der-email" name="email" required placeholder="tu@correo.com" type="email"/></label>
+<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="der-tel" name="telefono" required placeholder="Con característica" type="tel"/></label>
+<label class="campo"><span>Tema general</span><select id="der-tema-general" name="tema_general"><option value="">Elegir…</option><option>Locaciones</option><option>Propiedad horizontal</option><option>Sucesiones</option><option>Desalojo</option><option>Prescripción</option><option>Medianería</option><option>Cobranzas</option><option>Otro</option></select></label>
+<label class="campo"><span>Localidad</span><input autocomplete="off" id="der-localidad" name="localidad" placeholder="Ciudad y provincia" type="text"/></label>
+<label class="campo"><span>Urgencia</span><select id="der-urgencia" name="urgencia"><option value="">Elegir…</option><option>Puedo esperar</option><option>Dentro del mes</option><option>Tengo un plazo corriendo</option></select></label>
+<label class="campo"><span>Consulta</span><textarea id="der-msj" name="consulta" required placeholder="Contame brevemente de qué se trata"></textarea></label>
+<div class="h-captcha" data-captcha="true" data-size="compact"></div>
+<button class="b primary" type="submit" disabled>Enviar consulta</button>
+<p class="body" role="status" aria-live="polite"></p>
+</form>
+<p class="body" style="font-size: .875rem;">También podés escribirnos por correo.</p>
 <div class="via" style="color: var(--gris);"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 7l10 7 10-7"></path></svg><span style="color: #C0BAB3;"><a href="mailto:olivari.derecho@gmail.com">olivari.derecho@gmail.com</a></span></div>
-<p class="body" style="font-size: .875rem;">Se abrirá tu aplicación de correo para revisar y enviar el mensaje. También podés escribir al correo del área.</p></div></details>
+</div></details>
 <details class="contact-area"><summary>Capacitaciones</summary><div class="card" style="border-top: 3px solid var(--verde); gap: 12px;">
 <div style="display: flex; align-items: center; gap: 10px;">
 <span style="color: var(--verde); display: flex;"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><path d="M2 8l10-4 10 4-10 4z"></path><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg></span>
 <div class="lbl">Capacitaciones</div>
 </div>
 <div class="h" style="font-size: var(--h3); margin-bottom: 2px;">Formación</div>
-<label class="campo"><span>Nombre</span><input autocomplete="name" id="cap-nombre" placeholder="Nombre y apellido" type="text"/></label>
-<label class="campo"><span>Email</span><input autocomplete="email" id="cap-email" placeholder="tu@correo.com" type="email"/></label>
-<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="cap-tel" placeholder="Con característica" type="tel"/></label>
-<label class="campo"><span>Programa de interés</span><input autocomplete="off" id="cap-programa-de-interes" placeholder="Nombre del curso o tema" type="text"/></label><label class="campo"><span>Perfil profesional</span><input autocomplete="off" id="cap-perfil-profesional" placeholder="Corredor, abogado, arquitecto…" type="text"/></label><label class="campo"><span>Modalidad</span><select id="cap-modalidad"><option value="">Elegir…</option><option>E-learning</option><option>Presencial</option><option>Institucional o in-company</option></select></label>
-<label class="campo"><span>Mensaje</span><textarea id="cap-msj" placeholder="Contame brevemente de qué se trata"></textarea></label>
-<a class="b primary" href="mailto:olivari.capacitaciones@gmail.com" data-enviar="cap" style="text-align: center; margin-top: 4px;">Preparar correo</a>
+<form action="https://api.web3forms.com/submit" method="post" data-key="WEB3FORMS_KEY_CAPACITACIONES">
+<input type="hidden" name="subject" value="Consulta web – Capacitaciones"/>
+<input type="hidden" name="from_name" value="Víctor Olivari · Contacto web"/>
+<input type="hidden" name="access_key"/>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
+<label class="campo"><span>Nombre</span><input autocomplete="name" id="cap-nombre" name="nombre" required placeholder="Nombre y apellido" type="text"/></label>
+<label class="campo"><span>Email</span><input autocomplete="email" id="cap-email" name="email" required placeholder="tu@correo.com" type="email"/></label>
+<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="cap-tel" name="telefono" required placeholder="Con característica" type="tel"/></label>
+<label class="campo"><span>Programa de interés</span><input autocomplete="off" id="cap-programa-de-interes" name="programa_de_interes" placeholder="Nombre del curso o tema" type="text"/></label>
+<label class="campo"><span>Perfil profesional</span><input autocomplete="off" id="cap-perfil-profesional" name="perfil_profesional" placeholder="Corredor, abogado, arquitecto…" type="text"/></label>
+<label class="campo"><span>Modalidad</span><select id="cap-modalidad" name="modalidad"><option value="">Elegir…</option><option>E-learning</option><option>Presencial</option><option>Institucional o in-company</option></select></label>
+<label class="campo"><span>Consulta</span><textarea id="cap-msj" name="consulta" required placeholder="Contame brevemente de qué se trata"></textarea></label>
+<div class="h-captcha" data-captcha="true" data-size="compact"></div>
+<button class="b primary" type="submit" disabled>Enviar consulta</button>
+<p class="body" role="status" aria-live="polite"></p>
+</form>
+<p class="body" style="font-size: .875rem;">También podés escribirnos por correo o WhatsApp.</p>
 <div class="via" style="color: var(--verde);"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 7l10 7 10-7"></path></svg><span style="color: #C0BAB3;"><a href="mailto:olivari.capacitaciones@gmail.com">olivari.capacitaciones@gmail.com</a></span></div>
 <a class="via" href="https://wa.me/5493624044118" style="color: var(--verde);" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" fill="currentColor" height="18" viewbox="0 0 24 24" width="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg><span>WhatsApp de la unidad</span></a>
-<p class="body" style="font-size: .875rem;">Se abrirá tu aplicación de correo para revisar y enviar el mensaje. También podés escribir al correo del área.</p></div></details>
+</div></details>
 <details class="contact-area"><summary>Mentorías</summary><div class="card" style="border-top: 3px solid var(--violeta); gap: 12px;">
 <div style="display: flex; align-items: center; gap: 10px;">
 <span style="color: var(--violeta); display: flex;"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20v-2a5 5 0 0110 0v2M14 20v-1.5a4 4 0 018 0V20"></path></svg></span>
 <div class="lbl">Mentorías y convocatorias profesionales</div>
 </div>
 <div class="h" style="font-size: var(--h3); margin-bottom: 2px;">Contacto directo con Víctor</div>
-<label class="campo"><span>Nombre</span><input autocomplete="name" id="men-nombre" placeholder="Nombre y apellido" type="text"/></label>
-<label class="campo"><span>Email</span><input autocomplete="email" id="men-email" placeholder="tu@correo.com" type="email"/></label>
-<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="men-tel" placeholder="Con característica" type="tel"/></label>
-<label class="campo"><span>Motivo</span><select id="men-motivo"><option value="">Elegir…</option><option>Mentoría profesional</option><option>Participación en un congreso o panel</option><option>Conferencia o charla</option><option>Otra propuesta profesional</option></select></label>
-<label class="campo"><span>Organización o actividad</span><input autocomplete="organization" id="men-organizacion" placeholder="Empresa, institución, congreso o proyecto" type="text"/></label>
-<label class="campo"><span>Mensaje</span><textarea id="men-msj" placeholder="Contame el objetivo, el contexto y las fechas estimadas"></textarea></label>
-<a class="b primary" href="mailto:victorolivari@gmail.com" data-enviar="men" style="text-align: center; margin-top: 4px;">Preparar correo</a>
+<form action="https://api.web3forms.com/submit" method="post" data-key="WEB3FORMS_KEY_MENTORIAS">
+<input type="hidden" name="subject" value="Consulta web – Mentorías"/>
+<input type="hidden" name="from_name" value="Víctor Olivari · Contacto web"/>
+<input type="hidden" name="access_key"/>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"/>
+<label class="campo"><span>Nombre</span><input autocomplete="name" id="men-nombre" name="nombre" required placeholder="Nombre y apellido" type="text"/></label>
+<label class="campo"><span>Email</span><input autocomplete="email" id="men-email" name="email" required placeholder="tu@correo.com" type="email"/></label>
+<label class="campo"><span>Teléfono</span><input autocomplete="tel" id="men-tel" name="telefono" required placeholder="Con característica" type="tel"/></label>
+<label class="campo"><span>Motivo</span><select id="men-motivo" name="motivo"><option value="">Elegir…</option><option>Mentoría profesional</option><option>Participación en un congreso o panel</option><option>Conferencia o charla</option><option>Otra propuesta profesional</option></select></label>
+<label class="campo"><span>Organización o actividad</span><input autocomplete="organization" id="men-organizacion" name="organizacion" placeholder="Empresa, institución, congreso o proyecto" type="text"/></label>
+<label class="campo"><span>Consulta</span><textarea id="men-msj" name="consulta" required placeholder="Contame el objetivo, el contexto y las fechas estimadas"></textarea></label>
+<div class="h-captcha" data-captcha="true" data-size="compact"></div>
+<button class="b primary" type="submit" disabled>Enviar consulta</button>
+<p class="body" role="status" aria-live="polite"></p>
+</form>
+<p class="body" style="font-size: .875rem;">También podés escribirnos por correo.</p>
 <div class="via" style="color: var(--violeta);"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 7l10 7 10-7"></path></svg><span style="color: #C0BAB3;"><a href="mailto:victorolivari@gmail.com">victorolivari@gmail.com</a></span></div>
 <p class="body" style="font-size: .875rem;">Las mentorías y convocatorias para congresos, paneles o conferencias las coordino personalmente.</p></div></details>
 </div>
 
-<p class="aviso-form" style="margin-top: 14px;">Al enviar, se abre tu programa de correo con los datos ya cargados y dirigidos a la casilla de la unidad. Los datos se usan únicamente para responder tu consulta, conforme a la <a href="/privacidad/" style="color: var(--ocre);">política de privacidad</a> y a la Ley 25.326 de Protección de Datos Personales.</p>
+<p class="aviso-form" style="margin-top: 14px;">Web3Forms envía tus datos a la casilla del área. Los datos se usan únicamente para responder tu consulta, conforme a la <a href="/privacidad/" style="color: var(--ocre);">política de privacidad</a> y a la Ley 25.326 de Protección de Datos Personales.</p>
 </div>
 <div class="wrap contact-orientations" style="padding-top: 8px; padding-bottom: 24px;">
 <h2 class="h" style="font-size: var(--h2); margin-bottom: 10px;">Consultas que puedo orientar</h2>
@@ -756,42 +801,61 @@ body { margin: 0; background: #131618; }
 </script><!--/F5--></div>
 <script>
 (function () {
-  var AREAS = {
-    br:  ['consultas.olivari@gmail.com',      'Consulta \u00b7 Bienes Ra\u00edces'],
-    der: ['olivari.derecho@gmail.com',        'Consulta \u00b7 Servicios jur\u00eddicos'],
-    cap: ['olivari.capacitaciones@gmail.com', 'Consulta \u00b7 Capacitaciones'],
-    men: ['victorolivari@gmail.com',           'Consulta \u00b7 Mentor\u00edas y convocatorias profesionales']
+  const claves = {
+    WEB3FORMS_KEY_INMOBILIARIA: "PENDIENTE",
+    WEB3FORMS_KEY_DERECHO: "PENDIENTE",
+    WEB3FORMS_KEY_CAPACITACIONES: "PENDIENTE",
+    WEB3FORMS_KEY_MENTORIAS: "PENDIENTE"
   };
-  function valor(uid, n) {
-    var el = document.getElementById(uid + '-' + n);
-    return el ? String(el.value || '').trim() : '';
-  }
-  function armar(uid) {
-    var destino = AREAS[uid][0], asunto = AREAS[uid][1];
-    var campos = [['Nombre', valor(uid, 'nombre')], ['Email', valor(uid, 'email')],
-                  ['Tel\u00e9fono', valor(uid, 'tel')]];
-    document.querySelectorAll('[id^="' + uid + '-"]').forEach(function (el) {
-      var clave = el.id.slice(uid.length + 1);
-      if (['nombre', 'email', 'tel', 'msj'].indexOf(clave) !== -1) return;
-      var lab = el.closest('label');
-      var etiqueta = lab && lab.querySelector('span') ? lab.querySelector('span').textContent : clave;
-      campos.push([etiqueta, String(el.value || '').trim()]);
+
+  document.querySelectorAll('.contact-area form').forEach(function (form) {
+    const clave = claves[form.dataset.key];
+    const boton = form.querySelector('button[type="submit"]');
+    const estado = form.querySelector('[role="status"]');
+    form.elements.access_key.value = clave || '';
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (boton.disabled || form.elements.botcheck.checked) return;
+      const datos = Object.fromEntries(new FormData(form));
+      if (!datos['h-captcha-response']) {
+        estado.textContent = 'Completá la verificación de seguridad antes de enviar.';
+        return;
+      }
+
+      boton.disabled = true;
+      estado.textContent = 'Enviando consulta…';
+      try {
+        const respuesta = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(datos)
+        });
+        if (!respuesta.ok || !(await respuesta.json()).success) {
+          throw new Error('Envío rechazado');
+        }
+        form.reset();
+        estado.textContent = 'Recibimos tu consulta. ¡Gracias por escribirnos!';
+      } catch {
+        estado.textContent = 'No pudimos enviar tu consulta. Volvé a intentarlo o escribinos por correo.';
+      } finally {
+        boton.disabled = false;
+        const widget = form.querySelector('[data-hcaptcha-widget-id]');
+        if (widget && window.hcaptcha) {
+          window.hcaptcha.reset(widget.dataset.hcaptchaWidgetId);
+        }
+      }
     });
-    campos.push(['Mensaje', valor(uid, 'msj')]);
-    var cuerpo = campos.map(function (c) { return c[0] + ': ' + (c[1] || '\u2014'); }).join('\n');
-    return 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) +
-           '&body=' + encodeURIComponent(cuerpo + '\n\n\u2014 Enviado desde victorolivari.com.ar');
-  }
-  document.querySelectorAll('[data-enviar]').forEach(function (boton) {
-    boton.addEventListener('click', function (e) {
-      e.preventDefault();
-      var uid = boton.getAttribute('data-enviar');
-      if (!AREAS[uid]) return;
-      window.location.href = armar(uid);
-    });
+
+    if (!clave || clave === 'PENDIENTE') {
+      estado.textContent = 'El formulario todavía no está disponible. Escribinos por correo.';
+    } else {
+      boton.disabled = false;
+    }
   });
 })();
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 
 </body>
 </html>
