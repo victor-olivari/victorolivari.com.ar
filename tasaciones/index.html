@@ -512,20 +512,16 @@ body { margin: 0; background: #131618; }
   line-height: 1; color: var(--ink); font-weight: 700; }
 .page .tas-cifra span { display: block; margin-top: 8px; font-size: .8125rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted); }
-.page .tas-metodos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.page .tas-metodos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; }
 .page .tas-metodo { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-.page .tas-metodo .tas-lamina { aspect-ratio: 4 / 3; background: var(--deep); border-bottom: 1px solid var(--line); }
-.page .tas-metodo .tas-lamina img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page .tas-metodo .tas-lamina { display: block; position: relative; height: clamp(280px, 80vw, 380px); padding: 12px 12px 44px; cursor: zoom-in; background: var(--deep); border-bottom: 1px solid var(--line); }
+.page .tas-metodo .tas-lamina::after { content: "↗"; position: absolute; right: 8px; bottom: 8px; background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; }
+.page .tas-metodo .tas-lamina img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .page .tas-metodo-cuerpo { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
 .page .tas-cta { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 36px;
   display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .page .tas-cta p { margin: 0; max-width: 46ch; }
-/* Andamio: marca lo que falta escribir o fotografiar. Se borra al completarlo. */
-.page .falta { border: 1px dashed #5A6165; background: rgba(201,174,125,.05); padding: 18px 20px;
-  color: #9AA1A5; font-size: .9375rem; line-height: 1.65; }
-.page .falta b { display: block; font-family: Archivo, Arial, sans-serif; font-size: .75rem;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ocre); margin-bottom: 8px; font-weight: 600; }
-.page .falta.lamina { display: flex; align-items: center; justify-content: center; text-align: center; aspect-ratio: 4 / 3; }
+
 </style>
 <link rel="stylesheet" href="/site-overrides.css?v=20260920">
 <script src="/nav-trayectoria.js" defer></script>
@@ -700,9 +696,9 @@ body { margin: 0; background: #131618; }
 
 <div class="wrap" style="padding-bottom: 20px;">
 <div class="tas-cifras">
-<div class="tas-cifra"><b>+19</b><span>Años tasando</span></div>
+<div class="tas-cifra"><b>Desde 2007</b><span>Tasando</span></div>
 <div class="tas-cifra"><b>+1.900</b><span>Informes hechos</span></div>
-<div class="tas-cifra"><b>+7</b><span>Métodos propios</span></div>
+<div class="tas-cifra"><b>+9</b><span>Métodos propios y adaptados</span></div>
 <div class="tas-cifra"><b>+4</b><span>Provincias</span></div>
 </div>
 </div>
@@ -748,6 +744,7 @@ body { margin: 0; background: #131618; }
 <section class="wrap" style="padding-top: 66px; padding-bottom: 66px;">
 <div class="lbl" style="color: var(--rojo); margin-bottom: 14px;">02 · Destinatarios</div>
 <div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;"><span aria-hidden="true" style="color: var(--rojo); display: flex; flex: 0 0 auto;"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5A4.5 4.5 0 017.5 14h3A4.5 4.5 0 0115 18.5V20"/><path d="M17 8.5a2.8 2.8 0 010 5M18 14h.5a4.5 4.5 0 014.5 4.5V20"/></svg></span><h2 class="h" style="font-size: var(--h2); margin: 0;">Para quién taso</h2></div>
+<p class="body" style="max-width: 65ch; margin-bottom: 20px;">Taso para bancos, empresas multinacionales, fondos de inversión y el Poder Judicial, entre otros.</p>
 <div class="chips" style="margin-bottom: 8px;">
 <div class="chip">Juzgados</div>
 <div class="chip">Bancos</div>
@@ -767,7 +764,8 @@ body { margin: 0; background: #131618; }
 <div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;"><span aria-hidden="true" style="color: var(--rojo); display: flex; flex: 0 0 auto;"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h2 class="h" style="font-size: var(--h2); margin: 0;">Cómo uso la inteligencia artificial para tasar</h2></div>
 <p class="body" style="max-width: 62ch; margin-bottom: 22px;">Las herramientas de datos e inteligencia artificial ordenan la información y acortan el trabajo repetitivo. No reemplazan el criterio: la responsabilidad del valor sigue siendo del profesional que firma el informe.</p>
 <p class="body" style="max-width: 62ch; margin-bottom: 30px;">Es el tema sobre el que vengo disertando en los últimos congresos del sector: <a href="/trayectoria/" style="color: var(--ocre);">tasaciones con inteligencia artificial en el Congreso FIRA Joven de San Juan</a>, y <a href="/trayectoria/" style="color: var(--ocre);">big data e IA aplicados a la valuación en el 3.º Congreso Nacional Inmobiliario de Puerto Iguazú</a>.</p>
-<div class="falta" style="margin-bottom: 20px;"><b>Falta: cómo lo hacés</b>Contame en tus palabras, como se lo explicarías a un colega: qué parte del trabajo le pasás a la máquina (¿buscar comparables? ¿ordenar datos de mercado? ¿redactar el informe?), qué herramienta usás, y sobre todo qué es lo que nunca delegás. Eso último es lo que te diferencia.</div>
+<p class="body" style="max-width: 65ch; margin-bottom: 20px;">Utilizo la inteligencia artificial para obtener datos comparativos de cientos de propiedades en segundos, lo que me acorta los tiempos de búsqueda. También la utilizo para confeccionar análisis de mercado, a través de la lectura de tendencias, de crecimiento y de valores. Y también para realizar los cálculos conforme al método que yo determine.</p>
+<p class="body" style="max-width: 65ch; margin-bottom: 20px;">No delego el criterio, y nada sale sin mi mirada.</p>
 <figure class="tas-esquema"><img src="/fotos/tasaciones-esquema-ia.webp" srcset="/fotos/tasaciones-esquema-ia-640w.webp 640w, /fotos/tasaciones-esquema-ia.webp 1050w" sizes="(max-width: 699px) 92vw, 900px" width="1050" height="600" loading="lazy" decoding="async" alt="Esquema del procedimiento de tasación potenciada con inteligencia artificial, en diez pasos: recibir documental, extraer datos clave, detectar faltantes, entrevistar, analizar matriz de riesgos, proponer decisiones comerciales, redactar asistido, auditar, corregir y generar el documento final."></figure>
 <div class="tas-cta">
 <p class="body">¿Querés una tasación con respaldo de datos de mercado?</p>
@@ -779,39 +777,65 @@ body { margin: 0; background: #131618; }
 <!-- ===== 04 · MÉTODOS PROPIOS ===== -->
 <section class="wrap" style="padding-top: 66px; padding-bottom: 66px;">
 <div class="lbl" style="color: var(--rojo); margin-bottom: 14px;">04 · Herramientas propias</div>
-<div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;"><span aria-hidden="true" style="color: var(--rojo); display: flex; flex: 0 0 auto;"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/></svg></span><h2 class="h" style="font-size: var(--h2); margin: 0;">Métodos y planillas que desarrollé</h2></div>
-<p class="body" style="max-width: 62ch; margin-bottom: 34px;">Instrumentos de trabajo propios, nacidos de casos concretos y usados después en las capacitaciones.</p>
+<div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;"><span aria-hidden="true" style="color: var(--rojo); display: flex; flex: 0 0 auto;"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/></svg></span><h2 class="h" style="font-size: var(--h2); margin: 0;">Métodos y planillas que desarrollé y adapté</h2></div>
+<p class="body" style="max-width: 62ch; margin-bottom: 34px;">Instrumentos de trabajo propios y adaptados, que uso en mis tasaciones y en mis capacitaciones.</p>
 <div class="tas-metodos">
 <div class="tas-metodo">
-<div class="tas-lamina"><div class="falta lamina" style="border: 0; height: 100%; aspect-ratio: auto;"><span><b>Falta: imagen</b>Una captura de la planilla</span></div></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-1-comparables-simplificada.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Tasación por comparables simplificada">
+<img src="/fotos/metodos/metodo-1-comparables-simplificada.webp" loading="lazy" width="1600" height="2136" alt="Tasación por comparables simplificada"/>
+</a>
 <div class="tas-metodo-cuerpo">
-<div class="h" style="font-size: var(--h3);">Planilla de terreno urbano</div>
-<div class="falta"><b>Falta: qué resuelve</b>Dos o tres renglones: qué problema venías teniendo y qué hace la planilla.</div>
+<h3 class="h" style="font-size: var(--h3);">Tasación por comparables simplificada</h3>
+<p class="body">Planilla de tasación por comparables, en su versión simplificada. Es una de las que creé yo y me pertenece. Pondera cuatro variables (ubicación relativa, morfología y simetría, accesibilidad y seguridad zonal) para llegar al valor.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina"><div class="falta lamina" style="border: 0; height: 100%; aspect-ratio: auto;"><span><b>Falta: imagen</b>Una captura del método</span></div></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-2-terreno-urbano.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Tasación de terreno urbano">
+<img src="/fotos/metodos/metodo-2-terreno-urbano.webp" loading="lazy" width="1600" height="1178" alt="Tasación de terreno urbano"/>
+</a>
 <div class="tas-metodo-cuerpo">
-<div class="h" style="font-size: var(--h3);">9 en 1</div>
-<div class="falta"><b>Falta: qué resuelve</b>Empezando por el nombre: ¿qué son los nueve?</div>
+<h3 class="h" style="font-size: var(--h3);">Planilla de terreno urbano</h3>
+<p class="body">Planilla para tasar terrenos, que también puede servir para edificaciones. También me pertenece. Se cargan hasta cinco comparables y la planilla calcula el precio por metro cuadrado de cada uno y el promedio.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina"><div class="falta lamina" style="border: 0; height: 100%; aspect-ratio: auto;"><span><b>Falta: imagen</b>Una captura del método</span></div></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-3-9-en-1.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Método de comparación de mercado 9 en 1">
+<img src="/fotos/metodos/metodo-3-9-en-1.webp" loading="lazy" width="1600" height="1860" alt="Método de comparación de mercado 9 en 1"/>
+</a>
 <div class="tas-metodo-cuerpo">
-<div class="h" style="font-size: var(--h3);">CRD</div>
-<div class="falta"><b>Falta: qué resuelve</b>Qué significa la sigla y para qué se usa.</div>
+<h3 class="h" style="font-size: var(--h3);">Método de comparación de mercado 9 en 1</h3>
+<p class="body">Una sola planilla de tasación por comparables para nueve tipos de inmuebles. Elegís el tipo de inmueble y la planilla trae las variables que pesan en el valor de ese bien, cada una con su porcentaje de incidencia. Comparás tu inmueble contra los comparables y el cálculo llega a un valor que se puede explicar. También me pertenece.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina"><div class="falta lamina" style="border: 0; height: 100%; aspect-ratio: auto;"><span><b>Falta: imagen</b>Una captura del método</span></div></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-4-crd.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Costo de reposición depreciado (CRD)">
+<img src="/fotos/metodos/metodo-4-crd.webp" loading="lazy" width="1600" height="1875" alt="Costo de reposición depreciado (CRD)"/>
+</a>
 <div class="tas-metodo-cuerpo">
-<div class="h" style="font-size: var(--h3);">Sistema de puntos</div>
-<div class="falta"><b>Falta: qué resuelve</b>Qué se puntúa y cómo se traduce en valor.</div>
+<h3 class="h" style="font-size: var(--h3);">CRD (Costo de Reposición Depreciado)</h3>
+<p class="body">Método para tasar edificaciones por su costo de reposición, depreciado. Van dos planillas: una es la planilla original 14.2 del Tribunal de Tasaciones de la Nación (TTN), y la otra es una adaptación metodológica para la explicación a mis alumnos. La planilla del TTN calcula la depreciación con el método de Ross-Heideck: se cargan la superficie cubierta, la edad, la vida útil y el estado de conservación. La adaptación es una versión del método de costo de reposición depreciado que utilizo en las clases que doy, porque es una forma gráfica, muy didáctica y visual, de entender de qué se trata.</p>
+</div>
+</div>
+<div class="tas-metodo">
+<a class="tas-lamina" href="/fotos/metodos/metodo-5-puntos-rural.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Sistema de puntos para tasación rural">
+<img src="/fotos/metodos/metodo-5-puntos-rural.webp" loading="lazy" width="1600" height="4823" alt="Sistema de puntos para tasación rural"/>
+</a>
+<div class="tas-metodo-cuerpo">
+<h3 class="h" style="font-size: var(--h3);">Sistema de puntos (tasación rural)</h3>
+<p class="body">La planilla original de tasación rural por sistema de puntos le pertenece a Juan Ángel Núñez Scarpellini. Lo que hice yo fue una adaptación técnica de la misma, para poder utilizarla en nuestra zona y conforme entiendo que debe ajustarse la metodología. Se califican nueve características del campo (altura, relieve, espesor de la capa arable, textura y calidad del suelo, estancamiento del agua, agua del subsuelo, riqueza edáfica, receptividad ganadera y accesibilidad). El valor sale de los precios por hectárea de los comparables, ajustados por cuántos puntos más o menos tiene el campo frente a ellos.</p><p class="body" style="font-size: var(--small);"><em>Crédito: planilla original de Juan Ángel Núñez Scarpellini.</em></p>
+</div>
+</div>
+<div class="tas-metodo">
+<a class="tas-lamina" href="/fotos/metodos/metodo-6-residual-estatico.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Método residual estático">
+<img src="/fotos/metodos/metodo-6-residual-estatico.webp" loading="lazy" width="1600" height="2340" alt="Método residual estático"/>
+</a>
+<div class="tas-metodo-cuerpo">
+<h3 class="h" style="font-size: var(--h3);">Método residual estático (tasación de espacio aéreo)</h3>
+<p class="body">Es el método residual estático, que pertenece a la norma 16.1 del Tribunal de Tasaciones de la Nación. No me pertenece a mí: simplemente es uno de los que yo utilizo. Lo aplico para tasar espacio aéreo.</p>
 </div>
 </div>
 </div>
-<div class="falta" style="margin-top: 20px;"><b>Falta: los que quedan</b>Me nombraste cuatro y dijiste que había más. Pasame los nombres que falten y armo la tarjeta de cada uno.</div>
+<p class="body" style="margin-top: 20px;">Son más de nueve métodos, entre propios y adaptados.</p>
 <div class="tas-cta">
 <p class="body">¿Sos colega y querés aprender a usarlos?</p>
 <a class="b b-tas" href="https://wa.me/5493624041532?text=Hola%2C%20quisiera%20consultar%20por%20los%20m%C3%A9todos%20de%20tasaci%C3%B3n" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
@@ -824,7 +848,7 @@ body { margin: 0; background: #131618; }
 <section class="wrap" style="padding-top: 66px; padding-bottom: 66px;">
 <div class="lbl" style="color: var(--rojo); margin-bottom: 14px;">05 · Antecedentes</div>
 <div style="display: flex; align-items: center; gap: 13px; margin-bottom: 18px;"><span aria-hidden="true" style="color: var(--rojo); display: flex; flex: 0 0 auto;"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></svg></span><h2 class="h" style="font-size: var(--h2); margin: 0;">Tasaciones destacadas</h2></div>
-<div class="falta"><b>Falta: los casos</b>Tres o cuatro alcanzan, y conviene que sean distintos entre sí: uno judicial, uno rural, uno de un inmueble especial. De cada uno necesito qué tipo de inmueble era, para qué se tasó y qué lo hacía difícil. <br><br><b style="margin-top: 14px;">Cuidado con esto</b>Acá hay un límite que conocés mejor que yo: los informes para juzgados, bancos y particulares suelen tener deber de reserva. Van sin nombres, sin direcciones y sin montos, salvo que tengas autorización escrita. Si dudás de alguno, lo dejamos afuera.</div>
+<p class="body" style="max-width: 65ch; margin-bottom: 20px;">Taso para bancos, empresas multinacionales, fondos de inversión y el Poder Judicial, entre otros.</p>
 <div class="tas-cta">
 <p class="body">¿Tenés un caso parecido?</p>
 <a class="b b-tas" href="https://wa.me/5493624041532?text=Hola%2C%20tengo%20un%20caso%20para%20tasar%20y%20quisiera%20consultarte" target="_blank" rel="noopener noreferrer">Contame tu caso</a>
