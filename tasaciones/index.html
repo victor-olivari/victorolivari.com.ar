@@ -514,8 +514,9 @@ body { margin: 0; background: #131618; }
   text-transform: uppercase; color: var(--muted); }
 .page .tas-metodos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; }
 .page .tas-metodo { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-.page .tas-metodo .tas-lamina { height: clamp(48px, 6vw, 84px); background: var(--deep); border-bottom: 1px solid var(--line); }
-.page .tas-metodo .tas-lamina img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page .tas-metodo .tas-lamina { display: block; position: relative; height: clamp(280px, 80vw, 380px); padding: 12px 12px 44px; cursor: zoom-in; background: var(--deep); border-bottom: 1px solid var(--line); }
+.page .tas-metodo .tas-lamina::after { content: "↗"; position: absolute; right: 8px; bottom: 8px; background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; }
+.page .tas-metodo .tas-lamina img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .page .tas-metodo-cuerpo { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
 .page .tas-cta { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 36px;
   display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
@@ -780,42 +781,54 @@ body { margin: 0; background: #131618; }
 <p class="body" style="max-width: 62ch; margin-bottom: 34px;">Instrumentos de trabajo propios y adaptados, que uso en mis tasaciones y en mis capacitaciones.</p>
 <div class="tas-metodos">
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-1-comparables-simplificada.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Tasación por comparables simplificada">
+<img src="/fotos/metodos/metodo-1-comparables-simplificada.webp" loading="lazy" width="1600" height="2136" alt="Tasación por comparables simplificada"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">Tasación por comparables simplificada</h3>
 <p class="body">Planilla de tasación por comparables, en su versión simplificada. Es una de las que creé yo y me pertenece. Pondera cuatro variables (ubicación relativa, morfología y simetría, accesibilidad y seguridad zonal) para llegar al valor.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-2-terreno-urbano.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Tasación de terreno urbano">
+<img src="/fotos/metodos/metodo-2-terreno-urbano.webp" loading="lazy" width="1600" height="1178" alt="Tasación de terreno urbano"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">Planilla de terreno urbano</h3>
 <p class="body">Planilla para tasar terrenos, que también puede servir para edificaciones. También me pertenece. Se cargan hasta cinco comparables y la planilla calcula el precio por metro cuadrado de cada uno y el promedio.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-3-9-en-1.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Método de comparación de mercado 9 en 1">
+<img src="/fotos/metodos/metodo-3-9-en-1.webp" loading="lazy" width="1600" height="1860" alt="Método de comparación de mercado 9 en 1"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">Método de comparación de mercado 9 en 1</h3>
 <p class="body">Una sola planilla de tasación por comparables para nueve tipos de inmuebles. Elegís el tipo de inmueble y la planilla trae las variables que pesan en el valor de ese bien, cada una con su porcentaje de incidencia. Comparás tu inmueble contra los comparables y el cálculo llega a un valor que se puede explicar. También me pertenece.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-4-crd.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Costo de reposición depreciado (CRD)">
+<img src="/fotos/metodos/metodo-4-crd.webp" loading="lazy" width="1600" height="1875" alt="Costo de reposición depreciado (CRD)"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">CRD (Costo de Reposición Depreciado)</h3>
 <p class="body">Método para tasar edificaciones por su costo de reposición, depreciado. Van dos planillas: una es la planilla original 14.2 del Tribunal de Tasaciones de la Nación (TTN), y la otra es una adaptación metodológica para la explicación a mis alumnos. La planilla del TTN calcula la depreciación con el método de Ross-Heideck: se cargan la superficie cubierta, la edad, la vida útil y el estado de conservación. La adaptación es una versión del método de costo de reposición depreciado que utilizo en las clases que doy, porque es una forma gráfica, muy didáctica y visual, de entender de qué se trata.</p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-5-puntos-rural.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Sistema de puntos para tasación rural">
+<img src="/fotos/metodos/metodo-5-puntos-rural.webp" loading="lazy" width="1600" height="4823" alt="Sistema de puntos para tasación rural"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">Sistema de puntos (tasación rural)</h3>
 <p class="body">La planilla original de tasación rural por sistema de puntos le pertenece a Juan Ángel Núñez Scarpellini. Lo que hice yo fue una adaptación técnica de la misma, para poder utilizarla en nuestra zona y conforme entiendo que debe ajustarse la metodología. Se califican nueve características del campo (altura, relieve, espesor de la capa arable, textura y calidad del suelo, estancamiento del agua, agua del subsuelo, riqueza edáfica, receptividad ganadera y accesibilidad). El valor sale de los precios por hectárea de los comparables, ajustados por cuántos puntos más o menos tiene el campo frente a ellos.</p><p class="body" style="font-size: var(--small);"><em>Crédito: planilla original de Juan Ángel Núñez Scarpellini.</em></p>
 </div>
 </div>
 <div class="tas-metodo">
-<div class="tas-lamina" aria-hidden="true"></div>
+<a class="tas-lamina" href="/fotos/metodos/metodo-6-residual-estatico.webp" target="_blank" rel="noopener" aria-label="Ampliar planilla en otra pestaña: Método residual estático">
+<img src="/fotos/metodos/metodo-6-residual-estatico.webp" loading="lazy" width="1600" height="2340" alt="Método residual estático"/>
+</a>
 <div class="tas-metodo-cuerpo">
 <h3 class="h" style="font-size: var(--h3);">Método residual estático (tasación de espacio aéreo)</h3>
 <p class="body">Es el método residual estático, que pertenece a la norma 16.1 del Tribunal de Tasaciones de la Nación. No me pertenece a mí: simplemente es uno de los que yo utilizo. Lo aplico para tasar espacio aéreo.</p>
