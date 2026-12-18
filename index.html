@@ -542,6 +542,33 @@ body { margin: 0; background: #131618; }
   color: var(--home-blue);
 }
 
+.page[data-page="Main"] .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid rgba(47, 93, 170, 0.75);
+  border-radius: 4px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+
+.page[data-page="Main"] .brand::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 6px;
+  background: url('/marca/favicon-512.png') center / contain no-repeat;
+}
+
+.page[data-page="Main"] .brand:hover,
+.page[data-page="Main"] .brand:focus-visible {
+  border-color: #2F5DAA;
+  background: rgba(47, 93, 170, 0.14);
+  color: #FFFFFF;
+}
 
 .page[data-page="Main"] .mobile-menu > summary {
   min-width: 48px;
@@ -788,6 +815,17 @@ body { margin: 0; background: #131618; }
   }
 
 
+  .page[data-page="Main"] .brand {
+    gap: 8px;
+    padding-right: 6px;
+  }
+
+  .page[data-page="Main"] .brand::before {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+  }
+
   .page[data-page="Main"] .about .story-link,
   .page[data-page="Main"] .about .linkedin-link,
   .page[data-page="Main"] .about .social-link {
@@ -805,7 +843,7 @@ body { margin: 0; background: #131618; }
 <script src="/nav-trayectoria.js" defer></script>
 <!--GA4--><script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1QVQXYZV7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y1QVQXYZV7');</script><!--/GA4--></head>
 <body>
-<div class="page" data-page="Main" style="--rojo: #C98579; --gris: #BAC5CA; --verde: #8DBDC3; --ocre: #C9AE7D; --violeta: #B4A7CA; --tf: Spectral, Georgia, serif; --ts: 1; --bs: 1;"><a class="skip-link" href="#contenido-Main">Ir al contenido</a><header class="site-header"><nav aria-label="Navegación principal" class="wrap site-nav"><a class="brand" href="/"><img src="/marca/olivari-horizontal-negativo.png" alt="OLIVARI – Bienes Raíces y Derecho" width="2560" height="726"></a><div class="desktop-links"><a href="/bienes-raices/">Bienes raíces</a><a href="/tasaciones/">Tasaciones</a><a href="/servicios-juridicos/">Derecho</a><a href="/capacitaciones/">Capacitaciones</a><a href="/mentorias/">Mentorías</a><a href="/sobre-mi/">Sobre mí</a><a href="/trayectoria/">Trayectoria</a><a href="/contacto/">Contacto</a></div><details class="mobile-menu"><summary>Menú<span aria-hidden="true" class="menu-icon"></span></summary><div class="mobile-links"><a href="/bienes-raices/">Bienes raíces</a><a href="/tasaciones/">Tasaciones</a><a href="/servicios-juridicos/">Derecho</a><a href="/capacitaciones/">Capacitaciones</a><a href="/mentorias/">Mentorías</a><a href="/sobre-mi/">Sobre mí</a><a href="/trayectoria/">Trayectoria</a><a href="/contacto/">Contacto</a></div></details></nav></header><main id="contenido-Main" tabindex="-1">
+<div class="page" data-page="Main" style="--rojo: #C98579; --gris: #BAC5CA; --verde: #8DBDC3; --ocre: #C9AE7D; --violeta: #B4A7CA; --tf: Spectral, Georgia, serif; --ts: 1; --bs: 1;"><a class="skip-link" href="#contenido-Main">Ir al contenido</a><header class="site-header"><nav aria-label="Navegación principal" class="wrap site-nav"><a class="brand" href="/">VÍCTOR OLIVARI</a><div class="desktop-links"><a href="/bienes-raices/">Bienes raíces</a><a href="/tasaciones/">Tasaciones</a><a href="/servicios-juridicos/">Derecho</a><a href="/capacitaciones/">Capacitaciones</a><a href="/mentorias/">Mentorías</a><a href="/sobre-mi/">Sobre mí</a><a href="/trayectoria/">Trayectoria</a><a href="/contacto/">Contacto</a></div><details class="mobile-menu"><summary>Menú<span aria-hidden="true" class="menu-icon"></span></summary><div class="mobile-links"><a href="/bienes-raices/">Bienes raíces</a><a href="/tasaciones/">Tasaciones</a><a href="/servicios-juridicos/">Derecho</a><a href="/capacitaciones/">Capacitaciones</a><a href="/mentorias/">Mentorías</a><a href="/sobre-mi/">Sobre mí</a><a href="/trayectoria/">Trayectoria</a><a href="/contacto/">Contacto</a></div></details></nav></header><main id="contenido-Main" tabindex="-1">
 <!-- NAV -->
 
 <!-- HERO -->
@@ -888,7 +926,7 @@ body { margin: 0; background: #131618; }
 <!-- FOOTER -->
 
 </main><div class="wrap"><div class="foot">
-<div class="h" style="font-size: var(--small); letter-spacing: 0.2em; color: var(--ink);"><img src="/marca/olivari-horizontal-negativo.png" alt="OLIVARI – Bienes Raíces y Derecho" width="2560" height="726"></div>
+<div class="h" style="font-size: var(--small); letter-spacing: 0.2em; color: var(--ink);">VÍCTOR OLIVARI</div>
 <div class="foot-links"><a href="https://olivari-derecho.com.ar" target="_blank" rel="noopener noreferrer">olivari-derecho.com.ar ↗</a>
 <a href="https://www.olivari.com.ar" target="_blank" rel="noopener noreferrer">olivari.com.ar ↗</a>
 
