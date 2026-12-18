@@ -2,29 +2,31 @@
 .page .site-nav .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 6px 10px 6px 7px;
-  border: 1px solid rgba(103, 173, 213, .48);
-  border-radius: 4px;
-  color: var(--ocre);
-  font-weight: 800;
-  letter-spacing: .17em;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
 }
 
-.page .site-nav .brand::before {
-  content: '';
-  width: 34px;
+.page .site-nav .brand img {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: none;
+}
+
+.page .foot .h {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.page .foot .h img {
+  display: block;
   height: 34px;
-  flex: 0 0 34px;
-  border-radius: 3px;
-  background: url('/favicon.svg?v=20260909-2') center / contain no-repeat;
-}
-
-.page .site-nav .brand:hover,
-.page .site-nav .brand:focus-visible {
-  border-color: #67add5;
-  color: var(--ink);
+  width: auto;
+  max-width: none;
 }
 
 .page .practice-list {
@@ -200,18 +202,8 @@
 }
 
 @media (max-width: 699px) {
-  .page .site-nav .brand {
-    gap: 8px;
-    min-height: 46px;
-    padding: 5px 8px 5px 6px;
-    font-size: .86rem;
-    letter-spacing: .14em;
-  }
-
-  .page .site-nav .brand::before {
-    width: 32px;
-    height: 32px;
-    flex-basis: 32px;
+  .page .site-nav .brand img {
+    height: 34px;
   }
 
   .page[data-page="Main"] .about .story-link {
@@ -232,13 +224,6 @@
 }
 
 /* Ajustes editoriales finales por área. */
-.page .site-nav .brand::before {
-  width: 38px;
-  height: 30px;
-  flex-basis: 38px;
-  background-size: 100% 100%;
-}
-
 .page[data-page="BienesRaices"] .b-br {
   background: var(--rojo);
   border-color: var(--rojo);
@@ -359,12 +344,6 @@
 }
 
 @media (max-width: 699px) {
-  .page .site-nav .brand::before {
-    width: 36px;
-    height: 28px;
-    flex-basis: 36px;
-  }
-
   .page[data-page="SobreMi"] .about-creds .creds-list {
     grid-template-columns: 1fr;
   }
