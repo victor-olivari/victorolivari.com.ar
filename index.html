@@ -57,10 +57,9 @@
   ]
 }
 </script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260909-2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20260909-1">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20260909-1">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260909-1">
+<link rel="icon" href="/marca/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="/marca/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/marca/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest?v=20260906">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -548,27 +547,27 @@ body { margin: 0; background: #131618; }
   align-items: center;
   gap: 9px;
   padding: 4px 8px 4px 4px;
-  border: 1px solid rgba(103, 173, 213, .28);
+  border: 1px solid rgba(47, 93, 170, 0.75);
   border-radius: 4px;
-  background: rgba(255, 255, 255, .025);
+  color: #FFFFFF;
   cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+  transition: border-color .18s ease, background .18s ease;
 }
 
 .page[data-page="Main"] .brand::before {
   content: '';
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
-  background: url('/favicon-32.png') center / contain no-repeat;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 6px;
+  background: url('/marca/favicon-512.png') center / contain no-repeat;
 }
 
 .page[data-page="Main"] .brand:hover,
 .page[data-page="Main"] .brand:focus-visible {
-  border-color: var(--home-blue);
-  background: rgba(103, 173, 213, .09);
-  box-shadow: 0 5px 16px rgba(0, 0, 0, .28);
-  transform: translateY(-1px);
+  border-color: #2F5DAA;
+  background: rgba(47, 93, 170, 0.14);
+  color: #FFFFFF;
 }
 
 .page[data-page="Main"] .mobile-menu > summary {
@@ -815,15 +814,16 @@ body { margin: 0; background: #131618; }
     grid-template-columns: 1fr;
   }
 
+
   .page[data-page="Main"] .brand {
-    gap: 7px;
+    gap: 8px;
     padding-right: 6px;
   }
 
   .page[data-page="Main"] .brand::before {
     width: 26px;
     height: 26px;
-    flex-basis: 26px;
+    flex: 0 0 26px;
   }
 
   .page[data-page="Main"] .about .story-link,
